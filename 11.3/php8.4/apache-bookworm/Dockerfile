@@ -103,9 +103,9 @@ RUN { \
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/
 ENV PATH=/usr/local/bin:${PATH}
-# 2026-11-18: https://www.drupal.org/project/drupal/releases/11.3.22
-ENV DRUPAL_VERSION=11.3.22
-ENV DRUPAL_MD5=df0103a1550b06127954d388fcd6043c
+# 2026-11-25: https://www.drupal.org/project/drupal/releases/11.3.23
+ENV DRUPAL_VERSION=11.3.23
+ENV DRUPAL_MD5=82f25a2170adbead1ef4e67ad24bafe0
 ENV DRUSH_VERSION=13.6.2
 ENV DRUPAL_COMPOSER_MODULES=""
 
