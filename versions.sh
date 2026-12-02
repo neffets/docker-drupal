@@ -76,7 +76,6 @@ releases="$(
 			| from_entries
 		'
 )"
-echo $releases;
 
 versions=( "$@" )
 if [ ${#versions[@]} -eq 0 ]; then
@@ -89,7 +88,7 @@ else
 fi
 versions=( "${versions[@]%/}" )
 
-defaultDrushVersion='13.6.2'
+defaultDrushVersion='13.8.1'
 declare -A drushVersions=(
 	[6]='7.4.0'
 	#[6]='8.4.12'
@@ -106,7 +105,9 @@ declare -A drushVersions=(
 	[11.1]='13.6.2'
 	[11.2]='13.6.2'
 	[11.3]='13.6.2'
-	[11.4]='13.6.2'
+	[11.4]='13.8.1'
+	[11.5]='13.8.1'
+	[12.0]='13.8.1'
 )
 
 for version in "${versions[@]}"; do
@@ -135,27 +136,29 @@ for version in "${versions[@]}"; do
 					# we support up to two PHP versions per Drupal version
 
 					# Drupal 11.3+ supports PHP 8.5
-					if env.version | IN("10.5", "10.6", "11.2") then empty else
+					if env.version | IN("10.6") then empty else
 						"8.5"
 					end,
 
-					# Drupal 11.1+ and 10.4+ support PHP 8.4
-					# "8.4",
-					if env.version | IN("9.5", "7") then empty else
+					# Drupal 12 requires PHP 8.5
+					if (env.version | split(".")[0] | tonumber) >= 12 then empty else
+						# Drupal 11.1+ and 10.4+ support PHP 8.4
+						if env.version | IN("9.5", "7") then empty else
 						"8.4"
+						end,
+
+						# Drupal 11.3+ and 10.6+ recommend PHP 8.4; keep 8.3 for 'existing' builds
+						# https://github.com/docker-library/drupal/pull/299
+						# https://www.drupal.org/project/drupal/releases/10.6.0#platform
+						# https://www.drupal.org/project/drupal/releases/11.3.0#platform
+						"8.3",
+
+						# https://www.drupal.org/node/3413288 ("Drupal 11 will require PHP 8.3")
+						if env.version | IN("9.5", "7") then
+							"8.1"
+						else empty end
 					end,
 
-					# Drupal 11.3+ and 10.6+ recommend PHP 8.4; keep 8.3 for 'existing' builds
-					# https://github.com/docker-library/drupal/pull/299
-					# https://www.drupal.org/project/drupal/releases/10.6.0#platform
-					# https://www.drupal.org/project/drupal/releases/11.3.0#platform
-					"8.3",
-
-					# https://www.drupal.org/node/3413288 ("Drupal 11 will require PHP 8.3")
-					if env.version | IN("9.5", "7") then
-						"8.1"
-					else empty end,
-					# https://www.drupal.org/docs/system-requirements/php-requirements
 					empty
 				) ]
 			),

@@ -99,7 +99,7 @@ ENV PATH=/usr/local/bin:${PATH}
 # 2026-10-15: https://www.drupal.org/project/drupal/releases/11.5.0-beta1
 ENV DRUPAL_VERSION=11.5.0-beta1
 ENV DRUPAL_MD5=b71475c7d2708bed9d5b30dd8e357085
-ENV DRUSH_VERSION=13.6.2
+ENV DRUSH_VERSION=13.8.1
 ENV DRUPAL_COMPOSER_MODULES=""
 
 # https://github.com/docker-library/drupal/pull/259

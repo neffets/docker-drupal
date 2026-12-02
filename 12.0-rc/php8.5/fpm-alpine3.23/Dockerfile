@@ -82,7 +82,7 @@ ENV PATH=/usr/local/bin:${PATH}
 # 2026-11-27: https://www.drupal.org/project/drupal/releases/12.0.0-rc1
 ENV DRUPAL_VERSION=12.0.0-rc1
 ENV DRUPAL_MD5=89e2b0d46e52ab7b1dad0810a2ade45b
-ENV DRUSH_VERSION=13.6.2
+ENV DRUSH_VERSION=13.8.1
 ENV DRUPAL_COMPOSER_MODULES=""
 
 # https://github.com/docker-library/drupal/pull/259
