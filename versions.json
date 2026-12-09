@@ -13,8 +13,8 @@
       "fpm-trixie",
       "apache-bookworm",
       "fpm-bookworm",
-      "fpm-alpine3.24",
-      "fpm-alpine3.23"
+      "fpm-alpine3.25",
+      "fpm-alpine3.24"
     ],
     "composer": {
       "version": "2"
@@ -39,8 +39,8 @@
       "fpm-trixie",
       "apache-bookworm",
       "fpm-bookworm",
-      "fpm-alpine3.24",
-      "fpm-alpine3.23"
+      "fpm-alpine3.25",
+      "fpm-alpine3.24"
     ],
     "composer": {
       "version": "2"
@@ -65,8 +65,8 @@
       "fpm-trixie",
       "apache-bookworm",
       "fpm-bookworm",
-      "fpm-alpine3.24",
-      "fpm-alpine3.23"
+      "fpm-alpine3.25",
+      "fpm-alpine3.24"
     ],
     "composer": {
       "version": "2"
@@ -90,8 +90,8 @@
       "fpm-trixie",
       "apache-bookworm",
       "fpm-bookworm",
-      "fpm-alpine3.24",
-      "fpm-alpine3.23"
+      "fpm-alpine3.25",
+      "fpm-alpine3.24"
     ],
     "composer": {
       "version": "2"
@@ -115,8 +115,8 @@
       "fpm-trixie",
       "apache-bookworm",
       "fpm-bookworm",
-      "fpm-alpine3.24",
-      "fpm-alpine3.23"
+      "fpm-alpine3.25",
+      "fpm-alpine3.24"
     ],
     "composer": {
       "version": "2"

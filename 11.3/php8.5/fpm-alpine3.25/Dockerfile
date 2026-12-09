@@ -5,7 +5,7 @@
 #
 
 # https://www.drupal.org/docs/system-requirements/php-requirements
-FROM php:8.4-fpm-alpine3.23
+FROM php:8.5-fpm-alpine3.25
 
 # install the PHP extensions we need
 RUN set -eux; \
@@ -79,10 +79,10 @@ RUN { \
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/
 ENV PATH=/usr/local/bin:${PATH}
-# 2026-11-25: https://www.drupal.org/project/drupal/releases/11.4.14
-ENV DRUPAL_VERSION=11.4.14
-ENV DRUPAL_MD5=afd71d0af1d82e51671fc815a1d6624b
-ENV DRUSH_VERSION=13.8.1
+# 2026-11-25: https://www.drupal.org/project/drupal/releases/11.3.23
+ENV DRUPAL_VERSION=11.3.23
+ENV DRUPAL_MD5=82f25a2170adbead1ef4e67ad24bafe0
+ENV DRUSH_VERSION=13.6.2
 ENV DRUPAL_COMPOSER_MODULES=""
 
 # https://github.com/docker-library/drupal/pull/259
