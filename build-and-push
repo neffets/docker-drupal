@@ -17,6 +17,14 @@ VERSION="10.6-apache"
 docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 10.6/php8.4/apache-trixie/Dockerfile 10.6/php8.4/apache-trixie/ \
 && docker push neffets/drupal:$VERSION
 
+VERSION="11.5-apache"
+docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 11.5/php8.5/apache-trixie/Dockerfile 11.5/php8.5/apache-trixie/ \
+&& docker push neffets/drupal:$VERSION
+
+VERSION="12.0-apache"
+docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 12.0/php8.5/apache-trixie/Dockerfile 12.0/php8.5/apache-trixie/ \
+&& docker push neffets/drupal:$VERSION
+
 VERSION="11.3-apache"
 docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 11.3/php8.4/apache-trixie/Dockerfile 11.3/php8.4/apache-trixie/ \
 && docker push neffets/drupal:$VERSION
@@ -35,13 +43,5 @@ docker build --no-cache ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 6/php7.4/apa
 
 VERSION="6-apache-php83"
 docker build --no-cache ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 6/php8.3/apache-trixie/Dockerfile 6/php8.3/apache-trixie/ \
-&& docker push neffets/drupal:$VERSION
-
-VERSION="11.5-apache"
-docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 11.5-rc/php8.5/apache-trixie/Dockerfile 11.5-rc/php8.5/apache-trixie/ \
-&& docker push neffets/drupal:$VERSION
-
-VERSION="12.0-apache"
-docker build ${BUILD_OPTS} -t neffets/drupal:$VERSION -f 12.0-rc/php8.5/apache-trixie/Dockerfile 12.0-rc/php8.5/apache-trixie/ \
 && docker push neffets/drupal:$VERSION
 
